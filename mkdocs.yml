@@ -1,11 +1,12 @@
 site_name: 技术知识库
+use_directory_urls: false
 
 theme:
-  name: material
+  name: materialx
   language: zh
   features:
     - navigation.path
-    - navigation.indexes
+    - toc.integrate
     - content.code.copy
   palette:
     - media: '(prefers-color-scheme: light)'
@@ -20,8 +21,10 @@ theme:
         name: 切换到浅色模式
 
 plugins:
-  - search:
-      lang: zh
+  - materialx/search:
+      provider: lunr
+      lunr:
+        lang: zh
 
 markdown_extensions:
   - tables
@@ -34,3 +37,6 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_css:
+  - stylesheets/width.css

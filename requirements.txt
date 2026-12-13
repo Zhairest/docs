@@ -1,2 +1,2 @@
-mkdocs-material==9.7.6
+mkdocs-materialx==10.2.2
 jieba==0.42.1
