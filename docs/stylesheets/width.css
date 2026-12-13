@@ -2,3 +2,9 @@
 .md-grid {
   max-width: 1440px;
 }
+
+/* 点击三角形展开层级，点击标题跳转到对应段落。 */
+.toc-tree__branch summary { cursor: pointer; }
+.toc-tree__branch summary .md-nav__link { display: inline; margin-left: .25rem; }
+.toc-tree__branch > .md-nav__list { padding-left: .9rem; }
+.toc-tree__leaf { padding-left: 1rem; }

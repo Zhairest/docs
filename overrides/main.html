@@ -15,8 +15,17 @@
               {% set entries = entries[0].children %}
             {% endif %}
             <ul class="md-nav__list" data-md-component="toc">
-              {% for toc_item in entries %}
-                {% include "partials/toc-item.html" %}
+              {% for toc_item in entries recursive %}
+                <li class="md-nav__item toc-tree__item">
+                  {% if toc_item.children %}
+                    <details class="toc-tree__branch">
+                      <summary><a class="md-nav__link" href="{{ toc_item.url }}">{{ toc_item.title }}</a></summary>
+                      <ul class="md-nav__list">{{ loop(toc_item.children) }}</ul>
+                    </details>
+                  {% else %}
+                    <a class="md-nav__link toc-tree__leaf" href="{{ toc_item.url }}">{{ toc_item.title }}</a>
+                  {% endif %}
+                </li>
               {% endfor %}
             </ul>
             {% if not entries %}<p>本文暂无标题目录</p>{% endif %}
