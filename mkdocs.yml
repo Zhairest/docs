@@ -3,10 +3,10 @@ use_directory_urls: false
 
 theme:
   name: materialx
+  custom_dir: overrides
   language: zh
   features:
     - navigation.path
-    - toc.integrate
     - content.code.copy
   palette:
     - media: '(prefers-color-scheme: light)'
